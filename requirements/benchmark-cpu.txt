@@ -1,0 +1,16 @@
+# Exact environment of the measured CPU benchmark (Python 3.12). Use as a pip constraints file:
+#   pip install --extra-index-url https://download.pytorch.org/whl/cpu -c requirements/benchmark-cpu.txt '.[model,beir]'
+accelerate==1.16.0
+colpali_engine==0.3.12
+huggingface_hub==0.36.2
+hf-xet==1.8.0
+numpy==2.5.4
+peft==0.15.2
+pillow==13.0.0
+pyarrow==26.0.1
+safetensors==0.8.0
+scipy==1.18.1
+tokenizers==0.21.4
+torch==2.7.1+cpu
+torchvision==0.22.1+cpu
+transformers==4.53.3

@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.venv/
+.env
+build/
+dist/
+local-index/
+*.safetensors
+run/
+*.npy

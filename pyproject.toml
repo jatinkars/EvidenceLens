@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evidencelens-starter"
+version = "0.1.0"
+description = "Local PDF evidence retrieval and normalized Ward pooling reference"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "scipy>=1.11,<2"]
+
+[project.optional-dependencies]
+model = ["colpali-engine==0.3.12", "transformers==4.53.3", "peft==0.15.2", "pypdfium2>=4,<6"]
+mcp = ["mcp>=1.9,<2"]
+beir = ["huggingface-hub>=0.24,<2", "pyarrow>=16", "pillow>=10"]
+
+[project.scripts]
+evidencelens = "evidencelens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,67 @@
+name: ViDoRe benchmark (CPU shards)
+# Manual run. Encodes the two pinned ViDoRe V1 splits with frozen ColPali v1.3 on
+# GitHub-hosted CPU runners (20 disjoint shards), then scores full, 2x and 4x in one job.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+jobs:
+  encode:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned CPU environment
+        run: >
+          python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu
+          -c requirements/benchmark-cpu.txt '.[model,beir]'
+      - name: Encode shard ${{ matrix.shard }} of 20
+        run: |
+          export OMP_NUM_THREADS=$(nproc) MKL_NUM_THREADS=$(nproc) OPENBLAS_NUM_THREADS=1
+          nproc; free -g; grep -m1 'model name' /proc/cpuinfo
+          python -u -m evidencelens.resumable --out run --cpu-kernel bf16-fp32-linear --shard ${{ matrix.shard }}/20
+          rm -f run/run.lock
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: run/
+          retention-days: 5
+          if-no-files-found: error
+  score:
+    needs: encode
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -c requirements/benchmark-cpu.txt '.[beir]'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: run
+          merge-multiple: true
+      - name: Build full, 2x and 4x indexes and score every query
+        run: |
+          export OMP_NUM_THREADS=$(nproc) MKL_NUM_THREADS=$(nproc) OPENBLAS_NUM_THREADS=1
+          grep -m1 'model name' /proc/cpuinfo
+          python -u -m evidencelens.resumable --out run --score-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: |
+            run/full-results.json
+            run/shards/
+          retention-days: 30
+          if-no-files-found: error
