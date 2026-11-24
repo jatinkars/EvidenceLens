@@ -14,5 +14,6 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install '.[mcp]'
+      - run: python examples/byte_accounting.py --pages 8
       - run: python -m unittest discover -s tests -v
       - run: evidencelens demo

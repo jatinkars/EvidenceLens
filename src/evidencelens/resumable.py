@@ -12,7 +12,7 @@ import numpy as np
 
 from .benchmark import evaluate_cache
 from .core import build_indexes
-from .model import Encoder
+from .model import Encoder, linear_fp32_on_cpu
 from .vidore import DEFAULT_ADAPTER, RELEASES, _image_corpus, _image_rows, _load_judgments
 
 
@@ -72,22 +72,6 @@ def restrict_qrels(qrels, pool):
     clipped = {key: {pid: grade for pid, grade in grades.items() if pid in pool}
                for key, grades in qrels.items()}
     return {key: grades for key, grades in clipped.items() if any(grades.values())}
-
-
-def _linear_fp32():
-    """AVX512 emulation: BF16 input/weights, FP32 linear accumulation, BF16 output."""
-    import torch
-    from torch.nn import functional
-
-    native = functional.linear
-
-    def linear(input, weight, bias=None):
-        if input.device.type == "cpu" and input.dtype == weight.dtype == torch.bfloat16:
-            bias = None if bias is None else bias.float()
-            return native(input.float(), weight.float(), bias).to(torch.bfloat16)
-        return native(input, weight, bias)
-
-    functional.linear = linear
 
 
 class Split:
@@ -209,7 +193,7 @@ def main():
         if a.score_only:
             return _score_only(root)
         if a.cpu_kernel == "bf16-fp32-linear":
-            _linear_fp32()
+            linear_fp32_on_cpu()
         precision = "bf16" if a.device == "cpu" and a.precision == "auto" else a.precision
         if is_cuda:
             import torch

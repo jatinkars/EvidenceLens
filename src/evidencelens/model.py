@@ -9,8 +9,32 @@ BACKBONE = "vidore/colpaligemma-3b-pt-448-base"
 BACKBONE_REVISION = "30ab955d073de4a91dc5a288e8c97226647e3e5a"
 
 
+def linear_fp32_on_cpu():
+    """Low-memory CPU kernel: BF16 weights and activations, FP32 accumulation inside linear layers.
+
+    Halves resident memory against FP32 weights (the 3B backbone no longer needs ~12 GB) and avoids the
+    slow native BF16 CPU path. Not guaranteed bitwise equal to the default kernel, so the choice is
+    written into the index and must match at search time.
+    """
+    import torch
+    from torch.nn import functional
+
+    if getattr(functional.linear, "_evidencelens", False):
+        return
+    native = functional.linear
+
+    def linear(input, weight, bias=None):
+        if input.device.type == "cpu" and input.dtype == weight.dtype == torch.bfloat16:
+            bias = None if bias is None else bias.float()
+            return native(input.float(), weight.float(), bias).to(torch.bfloat16)
+        return native(input, weight, bias)
+
+    linear._evidencelens = True
+    functional.linear = linear
+
+
 class Encoder:
-    def __init__(self, *, revision, device, precision="auto", base_revision=BACKBONE_REVISION):
+    def __init__(self, *, revision, device, precision="auto", base_revision=BACKBONE_REVISION, cpu_kernel="native"):
         from importlib.metadata import version
 
         import torch
@@ -20,6 +44,13 @@ class Encoder:
         if device == "auto":
             device = "cuda:0" if torch.cuda.is_available() else "cpu"
         self.torch, self.device = torch, device
+        if cpu_kernel not in ("native", "bf16-fp32-linear"):
+            raise ValueError("Unknown CPU kernel")
+        if cpu_kernel != "native":
+            if device != "cpu" or precision not in ("auto", "bf16"):
+                raise ValueError("The low-memory kernel is for CPU with BF16 weights")
+            precision = "bf16"
+            linear_fp32_on_cpu()
         if precision == "auto":
             if device.startswith("cuda"):
                 with torch.cuda.device(device):
@@ -47,6 +78,8 @@ class Encoder:
                      "dtype": str(dtype), "precision": precision, "mask": "attention",
                      "query_prefix": self.processor.query_prefix,
                      "runtime": {p: version(p) for p in ("colpali-engine", "torch", "transformers", "peft")}}
+        if cpu_kernel != "native":
+            self.spec["cpu_linear_kernel"] = cpu_kernel
 
     def _embed_one(self, encoded):
         encoded = encoded.to(self.device)

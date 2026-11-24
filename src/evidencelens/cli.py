@@ -22,7 +22,9 @@ def demo():
 
 def _live_index(path, device):
     idx = LocalIndex(path)
-    encoder = Encoder(revision=idx.encoder["revision"], device=device, precision=idx.encoder.get("precision", "auto"))
+    # Precision and CPU kernel follow the index, so a search can never silently use a different encoder.
+    encoder = Encoder(revision=idx.encoder["revision"], device=device, precision=idx.encoder.get("precision", "auto"),
+                      cpu_kernel=idx.encoder.get("cpu_linear_kernel", "native"))
     if idx.encoder != encoder.spec:
         raise ValueError("Encoder settings differ from the stored index. Use matching precision/device settings.")
     return idx, encoder
@@ -78,6 +80,13 @@ def main():
             cmd.add_argument("query")
             cmd.add_argument("--k", type=int, default=5)
     index.add_argument("--device", default="auto")
+    index.add_argument("--low-memory", action="store_true",
+                       help="CPU only: BF16 weights with FP32 linear layers (about 6 GB RAM instead of 12 GB)")
+    view = command.add_parser("view", help="local page comparing full and pooled rankings side by side")
+    view.add_argument("--index", required=True, help="parent directory containing 1x and 2x and/or 4x")
+    view.add_argument("--pdf", nargs="*", default=[], help="original PDFs, to show the ranked pages")
+    view.add_argument("--device", default="auto")
+    view.add_argument("--port", type=int, default=7860)
     args = parser.parse_args()
     if args.command == "demo":
         result = demo()
@@ -105,11 +114,20 @@ def main():
     elif args.command == "index":
         if not re.fullmatch(r"[0-9a-f]{40}", args.revision):
             parser.error("--revision must be a full commit SHA, not a movable branch")
-        enc = Encoder(revision=args.revision, device=args.device)
+        if args.low_memory and args.device == "auto":
+            args.device = "cpu"
+        enc = Encoder(revision=args.revision, device=args.device,
+                      cpu_kernel="bf16-fp32-linear" if args.low_memory else "native")
         result = {"index_bytes_by_factor": build_indexes(args.out, enc.pdf_pages(args.pdf), encoder=enc.spec, factors=args.factors)}
     elif args.command == "search":
         idx, enc = _live_index(args.index, args.device)
         result = idx.search_vectors(enc.query(args.query), args.k)
+    elif args.command == "view":
+        from .viewer import launch
+
+        _, enc = _live_index(Path(args.index) / "1x", args.device)
+        launch(args.index, enc, args.pdf, args.port)
+        return
     else:
         _serve(args.index, args.device)
         return
