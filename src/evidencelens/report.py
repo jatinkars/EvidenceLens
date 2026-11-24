@@ -165,8 +165,8 @@ def plot(summary, path):
         full = systems["1"]
         ax.axhline(0.95 * full["ndcg_at_5"], color="#b03a2e", lw=1, ls="--")
         ax.axvline(0.5 * full["index_bytes"], color="#b03a2e", lw=1, ls="--")
-        ax.text(full["index_bytes"], 0.95 * full["ndcg_at_5"] - 0.012, "95% of full nDCG@5", color="#b03a2e",
-                fontsize=8, ha="right", va="top")
+        ax.text(1.1e5, 0.95 * full["ndcg_at_5"] - 0.012, "95% of full nDCG@5",
+                color="#b03a2e", fontsize=8, ha="left", va="top")
         ax.text(0.5 * full["index_bytes"] * 0.93, 0.03, "50% of full bytes", color="#b03a2e", fontsize=8,
                 rotation=90, ha="right", va="bottom")
         for key, title in ROWS:
@@ -174,12 +174,11 @@ def plot(summary, path):
                 s = systems[key]
                 lo, hi = s["ndcg_at_5_query_bootstrap_95pct"]
                 ax.errorbar(s["index_bytes"], s["ndcg_at_5"], yerr=[[s["ndcg_at_5"] - lo], [hi - s["ndcg_at_5"]]],
-                            fmt="o", ms=7, color=colors[key], capsize=3, lw=1.2)
-                ax.annotate(f"{title}\n{s['ndcg_at_5']:.3f}", (s["index_bytes"], s["ndcg_at_5"]),
-                            textcoords="offset points", xytext=(8, -4 if key in ("1", "2", "4") else 8),
-                            fontsize=8, color=colors[key], va="top" if key in ("1", "2", "4") else "bottom")
+                            fmt="o", ms=7, color=colors[key], capsize=3, lw=1.2, label=title)
+                ax.annotate(f"{s['ndcg_at_5']:.3f}", (s["index_bytes"], hi), textcoords="offset points",
+                            xytext=(0, 4), fontsize=8, color=colors[key], ha="center", va="bottom")
         ax.set_xscale("log")
-        ax.set_xlim(left=ax.get_xlim()[0] * 0.7, right=ax.get_xlim()[1] * 6)
+        ax.set_xlim(1e5, 1e9)
         ax.set_ylim(0, 1)
         ax.set_title(f"{TITLES.get(name, name)}: {data['query_count']} queries, {data['candidate_count']} pages",
                      fontsize=10, loc="left")
@@ -187,6 +186,7 @@ def plot(summary, path):
         ax.grid(alpha=0.25, lw=0.5)
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
+    np.atleast_1d(axes)[0].legend(loc="upper left", fontsize=8, frameon=False)
     np.atleast_1d(axes)[0].set_ylabel("nDCG@5 (query bootstrap 95% interval)")
     fig.suptitle("EvidenceLens: retrieval quality against measured index size", fontsize=12, x=0.01, ha="left")
     fig.tight_layout()
