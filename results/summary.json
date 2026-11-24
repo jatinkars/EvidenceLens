@@ -1,0 +1,526 @@
+{
+  "splits": {
+    "docvqa": {
+      "dataset": "vidore/docvqa_test_subsampled_beir",
+      "revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+      "query_count": 451,
+      "candidate_count": 500,
+      "qrels_count": 500,
+      "encoder": {
+        "model": "vidore/colpali-v1.3",
+        "revision": "b5c6dd62125326e6f0b540c1f7b36e901cdc0a11",
+        "base_model": "vidore/colpaligemma-3b-pt-448-base",
+        "base_revision": "30ab955d073de4a91dc5a288e8c97226647e3e5a",
+        "dtype": "torch.bfloat16",
+        "precision": "bf16",
+        "mask": "attention",
+        "query_prefix": "Query: ",
+        "runtime": {
+          "colpali-engine": "0.3.12",
+          "torch": "2.7.1+cpu",
+          "transformers": "4.53.3",
+          "peft": "0.15.2"
+        },
+        "cpu_linear_kernel": "bf16-fp32-linear"
+      },
+      "encoding": {
+        "shard_count": 20,
+        "cpu_models": [
+          "AMD EPYC 7763 64-Core Processor",
+          "AMD EPYC 9V45 96-Core Processor",
+          "AMD EPYC 9V74 80-Core Processor",
+          "INTEL(R) XEON(R) PLATINUM 8573C",
+          "Intel(R) Xeon(R) 6975P-C",
+          "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+        ],
+        "cpu_affinity_counts": [
+          2
+        ],
+        "scoring_cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "pages_encoded": 500,
+        "queries_encoded": 451,
+        "median_seconds_per_page": 66.51313423050001,
+        "median_seconds_per_query": 5.156550568000057
+      },
+      "scoring_environment": {
+        "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+        "platform": "Linux-7.0.0-1017-azure-x86_64-with-glibc2.39",
+        "machine": "x86_64",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1",
+        "thread_env": {
+          "OMP_NUM_THREADS": "2",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "2"
+        }
+      },
+      "latency_boundary": "exact CPU search from disk-backed tensors; not query encoding; OS cache not flushed",
+      "systems": {
+        "1": {
+          "ndcg_at_5": 0.5914933139522065,
+          "recall_at_5": 0.6640428677014043,
+          "relative_ndcg_at_5": 1.0,
+          "retention_query_bootstrap_95pct": [
+            1.0,
+            1.0
+          ],
+          "bootstrap_draws_undefined": 0,
+          "index_bytes": 132087453,
+          "raw_vector_payload_bytes": 131968000,
+          "relative_index_bytes": 1.0,
+          "median_search_ms": 146.73975600001654,
+          "p95_search_ms": 158.68659650000438,
+          "meets_point_target": false,
+          "meets_quality_target": true,
+          "meets_byte_target": false,
+          "ndcg_at_5_query_bootstrap_95pct": [
+            0.551398228078765,
+            0.6342371244062645
+          ]
+        },
+        "2": {
+          "ndcg_at_5": 0.583387380974558,
+          "recall_at_5": 0.6603473762010349,
+          "relative_ndcg_at_5": 0.9862958163914199,
+          "retention_query_bootstrap_95pct": [
+            0.9685010222898605,
+            1.00477682930384
+          ],
+          "bootstrap_draws_undefined": 0,
+          "index_bytes": 66039453,
+          "raw_vector_payload_bytes": 65920000,
+          "relative_index_bytes": 0.49996764643497216,
+          "median_search_ms": 87.2845380000058,
+          "p95_search_ms": 93.00969200000964,
+          "meets_point_target": true,
+          "meets_quality_target": true,
+          "meets_byte_target": true,
+          "ndcg_at_5_query_bootstrap_95pct": [
+            0.5432327505443945,
+            0.6249134517322172
+          ],
+          "change_counts_vs_full": {
+            "lost": 8,
+            "gained": 7,
+            "pushed_down": 18,
+            "moved_up": 15,
+            "unchanged": 403
+          }
+        },
+        "4": {
+          "ndcg_at_5": 0.5743911632503791,
+          "recall_at_5": 0.6540650406504065,
+          "relative_ndcg_at_5": 0.9710864851750306,
+          "retention_query_bootstrap_95pct": [
+            0.9534010989876013,
+            0.9891163865982097
+          ],
+          "bootstrap_draws_undefined": 0,
+          "index_bytes": 33015453,
+          "raw_vector_payload_bytes": 32896000,
+          "relative_index_bytes": 0.2499514696524582,
+          "median_search_ms": 56.78973900000983,
+          "p95_search_ms": 60.77079749999825,
+          "meets_point_target": true,
+          "meets_quality_target": true,
+          "meets_byte_target": true,
+          "ndcg_at_5_query_bootstrap_95pct": [
+            0.5347363758627095,
+            0.6168523323014985
+          ],
+          "change_counts_vs_full": {
+            "lost": 7,
+            "gained": 2,
+            "pushed_down": 27,
+            "moved_up": 15,
+            "unchanged": 400
+          }
+        },
+        "bm25": {
+          "settings": {
+            "k1": 1.2,
+            "b": 0.75,
+            "idf": "ln(1 + (N - df + 0.5) / (df + 0.5))",
+            "tokenizer": "lowercase [a-z0-9]+",
+            "returns": "pages with a matching term only"
+          },
+          "index_bytes": 627182,
+          "index_files": "postings.npz + vocab.json",
+          "ndcg_at_5": 0.3325760981757187,
+          "ndcg_at_5_query_bootstrap_95pct": [
+            0.2900577284322898,
+            0.37437440571763325
+          ],
+          "recall_at_5": 0.37915742793791574,
+          "median_search_ms": 0.26215100001536484,
+          "p95_search_ms": 0.32613199999786957,
+          "relative_index_bytes": 0.004748232975618055
+        },
+        "bge-m3": {
+          "settings": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "mode": "dense, normalized [CLS]",
+            "max_tokens": 512,
+            "inference_dtype": "float32",
+            "storage_dtype": "float16",
+            "runtime": {
+              "torch": "2.7.1+cpu",
+              "transformers": "4.53.3"
+            }
+          },
+          "truncated_chunks": 70,
+          "truncated_queries": 0,
+          "chunk_encoding_seconds": 1161.4244608210001,
+          "query_encoding_seconds_per_query": 0.0960632972261643,
+          "index_bytes": 2244027,
+          "index_files": "vectors.npy + manifest.json",
+          "ndcg_at_5": 0.3103635186544368,
+          "ndcg_at_5_query_bootstrap_95pct": [
+            0.2701550959593233,
+            0.352001463936957
+          ],
+          "recall_at_5": 0.35883222468588316,
+          "median_search_ms": 1.7092739999498008,
+          "p95_search_ms": 1.7566504998285382,
+          "relative_index_bytes": 0.016988948980642394
+        }
+      },
+      "text_chunks": {
+        "chunk_dataset": "vidore/docvqa_test_subsampled_ocr_chunk",
+        "chunk_revision": "7d6e367999e7f71d28d9360e5b8d44c3ff864f46",
+        "chunk_rows": 1238,
+        "empty_chunks_dropped": 146,
+        "indexed_chunks": 1092,
+        "chunk_pages_mapped_to_beir": 499,
+        "beir_pages": 500,
+        "beir_pages_with_no_indexed_text": 4,
+        "page_mapping": "query text -> judged page(s), confirmed by 32x32 grayscale thumbnail correlation",
+        "min_thumbnail_correlation": 0.9999999999999991,
+        "page_score": "maximum over the page's chunks"
+      }
+    },
+    "arxivqa": {
+      "dataset": "vidore/arxivqa_test_subsampled_beir",
+      "revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+      "query_count": 500,
+      "candidate_count": 500,
+      "qrels_count": 500,
+      "encoder": {
+        "model": "vidore/colpali-v1.3",
+        "revision": "b5c6dd62125326e6f0b540c1f7b36e901cdc0a11",
+        "base_model": "vidore/colpaligemma-3b-pt-448-base",
+        "base_revision": "30ab955d073de4a91dc5a288e8c97226647e3e5a",
+        "dtype": "torch.bfloat16",
+        "precision": "bf16",
+        "mask": "attention",
+        "query_prefix": "Query: ",
+        "runtime": {
+          "colpali-engine": "0.3.12",
+          "torch": "2.7.1+cpu",
+          "transformers": "4.53.3",
+          "peft": "0.15.2"
+        },
+        "cpu_linear_kernel": "bf16-fp32-linear"
+      },
+      "encoding": {
+        "shard_count": 20,
+        "cpu_models": [
+          "AMD EPYC 7763 64-Core Processor",
+          "AMD EPYC 9V45 96-Core Processor",
+          "AMD EPYC 9V74 80-Core Processor",
+          "INTEL(R) XEON(R) PLATINUM 8573C",
+          "Intel(R) Xeon(R) 6975P-C",
+          "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+        ],
+        "cpu_affinity_counts": [
+          2
+        ],
+        "scoring_cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "pages_encoded": 500,
+        "queries_encoded": 500,
+        "median_seconds_per_page": 66.27818273850016,
+        "median_seconds_per_query": 5.654348642000059
+      },
+      "scoring_environment": {
+        "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+        "platform": "Linux-7.0.0-1017-azure-x86_64-with-glibc2.39",
+        "machine": "x86_64",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1",
+        "thread_env": {
+          "OMP_NUM_THREADS": "2",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "2"
+        }
+      },
+      "latency_boundary": "exact CPU search from disk-backed tensors; not query encoding; OS cache not flushed",
+      "systems": {
+        "1": {
+          "ndcg_at_5": 0.8312429683909575,
+          "recall_at_5": 0.878,
+          "relative_ndcg_at_5": 1.0,
+          "retention_query_bootstrap_95pct": [
+            1.0,
+            1.0
+          ],
+          "bootstrap_draws_undefined": 0,
+          "index_bytes": 132087953,
+          "raw_vector_payload_bytes": 131968000,
+          "relative_index_bytes": 1.0,
+          "median_search_ms": 153.80251849998672,
+          "p95_search_ms": 168.77392044996213,
+          "meets_point_target": false,
+          "meets_quality_target": true,
+          "meets_byte_target": false,
+          "ndcg_at_5_query_bootstrap_95pct": [
+            0.8003154945689657,
+            0.861843656282914
+          ]
+        },
+        "2": {
+          "ndcg_at_5": 0.8281445309802102,
+          "recall_at_5": 0.878,
+          "relative_ndcg_at_5": 0.9962725249673451,
+          "retention_query_bootstrap_95pct": [
+            0.9897743781785132,
+            1.0021728637038336
+          ],
+          "bootstrap_draws_undefined": 0,
+          "index_bytes": 66039953,
+          "raw_vector_payload_bytes": 65920000,
+          "relative_index_bytes": 0.49996953923572424,
+          "median_search_ms": 90.96538449998093,
+          "p95_search_ms": 99.88964064996821,
+          "meets_point_target": true,
+          "meets_quality_target": true,
+          "meets_byte_target": true,
+          "ndcg_at_5_query_bootstrap_95pct": [
+            0.7967331895910692,
+            0.8578714557435184
+          ],
+          "change_counts_vs_full": {
+            "lost": 2,
+            "gained": 2,
+            "pushed_down": 13,
+            "moved_up": 6,
+            "unchanged": 477
+          }
+        },
+        "4": {
+          "ndcg_at_5": 0.8263733573207218,
+          "recall_at_5": 0.874,
+          "relative_ndcg_at_5": 0.9941417717136762,
+          "retention_query_bootstrap_95pct": [
+            0.9850498877604607,
+            1.0029400260862464
+          ],
+          "bootstrap_draws_undefined": 0,
+          "index_bytes": 33015953,
+          "raw_vector_payload_bytes": 32896000,
+          "relative_index_bytes": 0.24995430885358635,
+          "median_search_ms": 58.71496099999263,
+          "p95_search_ms": 64.39434999996648,
+          "meets_point_target": true,
+          "meets_quality_target": true,
+          "meets_byte_target": true,
+          "ndcg_at_5_query_bootstrap_95pct": [
+            0.7951192267611759,
+            0.85614957482352
+          ],
+          "change_counts_vs_full": {
+            "lost": 4,
+            "gained": 2,
+            "pushed_down": 14,
+            "moved_up": 11,
+            "unchanged": 469
+          }
+        },
+        "bm25": {
+          "settings": {
+            "k1": 1.2,
+            "b": 0.75,
+            "idf": "ln(1 + (N - df + 0.5) / (df + 0.5))",
+            "tokenizer": "lowercase [a-z0-9]+",
+            "returns": "pages with a matching term only"
+          },
+          "index_bytes": 182653,
+          "index_files": "postings.npz + vocab.json",
+          "ndcg_at_5": 0.2707712781574703,
+          "ndcg_at_5_query_bootstrap_95pct": [
+            0.23616547647650912,
+            0.3081410050611795
+          ],
+          "recall_at_5": 0.308,
+          "median_search_ms": 0.18039450003470847,
+          "p95_search_ms": 0.28210975003730693,
+          "relative_index_bytes": 0.0013828134652067777
+        },
+        "bge-m3": {
+          "settings": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "mode": "dense, normalized [CLS]",
+            "max_tokens": 512,
+            "inference_dtype": "float32",
+            "storage_dtype": "float16",
+            "runtime": {
+              "torch": "2.7.1+cpu",
+              "transformers": "4.53.3"
+            }
+          },
+          "truncated_chunks": 5,
+          "truncated_queries": 0,
+          "chunk_encoding_seconds": 392.2965259759999,
+          "query_encoding_seconds_per_query": 0.23054949456600024,
+          "index_bytes": 1865956,
+          "index_files": "vectors.npy + manifest.json",
+          "ndcg_at_5": 0.32931404638519046,
+          "ndcg_at_5_query_bootstrap_95pct": [
+            0.29224182053131703,
+            0.36890738153730657
+          ],
+          "recall_at_5": 0.368,
+          "median_search_ms": 1.37506999976722,
+          "p95_search_ms": 1.4275636500315159,
+          "relative_index_bytes": 0.01412661758790372
+        }
+      },
+      "text_chunks": {
+        "chunk_dataset": "vidore/arxivqa_test_subsampled_ocr_chunk",
+        "chunk_revision": "b5dc75a8675867caf3c0527976266a4d5370800c",
+        "chunk_rows": 1436,
+        "empty_chunks_dropped": 528,
+        "indexed_chunks": 908,
+        "chunk_pages_mapped_to_beir": 499,
+        "beir_pages": 500,
+        "beir_pages_with_no_indexed_text": 68,
+        "page_mapping": "query text -> judged page(s), confirmed by 32x32 grayscale thumbnail correlation",
+        "min_thumbnail_correlation": 0.9991761199983548,
+        "page_score": "maximum over the page's chunks"
+      }
+    }
+  },
+  "evidence_sample": [
+    {
+      "dataset": "arxivqa",
+      "category": "Chart or figure",
+      "n": 24,
+      "ndcg_at_5_full": 0.7971220833333333,
+      "ndcg_at_5_2x": 0.7887782083333333,
+      "ndcg_at_5_4x": 0.7971220833333333,
+      "changed_2x": {
+        "lost": 0,
+        "gained": 0,
+        "pushed_down": 2,
+        "moved_up": 0
+      },
+      "changed_4x": {
+        "lost": 0,
+        "gained": 0,
+        "pushed_down": 1,
+        "moved_up": 1
+      }
+    },
+    {
+      "dataset": "arxivqa",
+      "category": "Ordinary text",
+      "n": 1,
+      "ndcg_at_5_full": 1.0,
+      "ndcg_at_5_2x": 1.0,
+      "ndcg_at_5_4x": 1.0,
+      "changed_2x": {
+        "lost": 0,
+        "gained": 0,
+        "pushed_down": 0,
+        "moved_up": 0
+      },
+      "changed_4x": {
+        "lost": 0,
+        "gained": 0,
+        "pushed_down": 0,
+        "moved_up": 0
+      }
+    },
+    {
+      "dataset": "docvqa",
+      "category": "Chart or figure",
+      "n": 1,
+      "ndcg_at_5_full": 0.306574,
+      "ndcg_at_5_2x": 0.264068,
+      "ndcg_at_5_4x": 0.0,
+      "changed_2x": {
+        "lost": 0,
+        "gained": 0,
+        "pushed_down": 1,
+        "moved_up": 0
+      },
+      "changed_4x": {
+        "lost": 1,
+        "gained": 0,
+        "pushed_down": 0,
+        "moved_up": 0
+      }
+    },
+    {
+      "dataset": "docvqa",
+      "category": "Layout-dependent",
+      "n": 13,
+      "ndcg_at_5_full": 0.18697515384615387,
+      "ndcg_at_5_2x": 0.18697515384615387,
+      "ndcg_at_5_4x": 0.18697515384615387,
+      "changed_2x": {
+        "lost": 0,
+        "gained": 0,
+        "pushed_down": 0,
+        "moved_up": 0
+      },
+      "changed_4x": {
+        "lost": 0,
+        "gained": 0,
+        "pushed_down": 0,
+        "moved_up": 0
+      }
+    },
+    {
+      "dataset": "docvqa",
+      "category": "Ordinary text",
+      "n": 10,
+      "ndcg_at_5_full": 0.6061607,
+      "ndcg_at_5_2x": 0.6061607,
+      "ndcg_at_5_4x": 0.626186,
+      "changed_2x": {
+        "lost": 0,
+        "gained": 0,
+        "pushed_down": 0,
+        "moved_up": 0
+      },
+      "changed_4x": {
+        "lost": 0,
+        "gained": 0,
+        "pushed_down": 0,
+        "moved_up": 1
+      }
+    },
+    {
+      "dataset": "docvqa",
+      "category": "Table lookup",
+      "n": 1,
+      "ndcg_at_5_full": 1.0,
+      "ndcg_at_5_2x": 1.0,
+      "ndcg_at_5_4x": 1.0,
+      "changed_2x": {
+        "lost": 0,
+        "gained": 0,
+        "pushed_down": 0,
+        "moved_up": 0
+      },
+      "changed_4x": {
+        "lost": 0,
+        "gained": 0,
+        "pushed_down": 0,
+        "moved_up": 0
+      }
+    }
+  ]
+}
