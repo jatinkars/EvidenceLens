@@ -1,0 +1,766 @@
+{
+ "seed": 511,
+ "sampling": "25 query IDs per split, uniform without replacement, numpy default_rng(511), docvqa drawn first",
+ "sample": [
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "2",
+   "query": "What is the personnel costs in the 4th year?",
+   "gold_page_ids": [
+    "2"
+   ],
+   "page_pixels": {
+    "2": [
+     1784,
+     2288
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "17",
+   "query": "What is the full form of AHA?",
+   "gold_page_ids": [
+    "17"
+   ],
+   "page_pixels": {
+    "17": [
+     1802,
+     2304
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "41",
+   "query": "How much menthol does KOOL \"C\" have?",
+   "gold_page_ids": [
+    "42"
+   ],
+   "page_pixels": {
+    "42": [
+     2274,
+     1720
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "118",
+   "query": "Who is the sender of this letter?",
+   "gold_page_ids": [
+    "123"
+   ],
+   "page_pixels": {
+    "123": [
+     1593,
+     2173
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "120",
+   "query": "Who sent this form?",
+   "gold_page_ids": [
+    "125"
+   ],
+   "page_pixels": {
+    "125": [
+     1782,
+     2279
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "121",
+   "query": "What is the subject line of this email?",
+   "gold_page_ids": [
+    "126"
+   ],
+   "page_pixels": {
+    "126": [
+     1713,
+     2292
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "161",
+   "query": "What is the \u2018EXPIRATION DATE\u2019 of the Manufacturer coupon?",
+   "gold_page_ids": [
+    "168"
+   ],
+   "page_pixels": {
+    "168": [
+     1692,
+     2245
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "176",
+   "query": "What is the name of the laboratory?",
+   "gold_page_ids": [
+    "186"
+   ],
+   "page_pixels": {
+    "186": [
+     1695,
+     2153
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "192",
+   "query": "What is the amount ?",
+   "gold_page_ids": [
+    "204"
+   ],
+   "page_pixels": {
+    "204": [
+     1734,
+     692
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "203",
+   "query": "R J Reynolds Tobacco Company made this offer for which markets",
+   "gold_page_ids": [
+    "215"
+   ],
+   "page_pixels": {
+    "215": [
+     1692,
+     2245
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "222",
+   "query": "What is the title of the document?",
+   "gold_page_ids": [
+    "234"
+   ],
+   "page_pixels": {
+    "234": [
+     1753,
+     2242
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "248",
+   "query": "Whose picture is given?",
+   "gold_page_ids": [
+    "262",
+    "278"
+   ],
+   "page_pixels": {
+    "262": [
+     1689,
+     2190
+    ],
+    "278": [
+     814,
+     1776
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "252",
+   "query": "What type of Mail is it?",
+   "gold_page_ids": [
+    "266"
+   ],
+   "page_pixels": {
+    "266": [
+     1764,
+     1447
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "258",
+   "query": "what type of communication is this?",
+   "gold_page_ids": [
+    "273"
+   ],
+   "page_pixels": {
+    "273": [
+     1701,
+     2265
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "265",
+   "query": "What is the name of the company issuing the ' royalty payment form',  mentioned at the top of the document?",
+   "gold_page_ids": [
+    "281"
+   ],
+   "page_pixels": {
+    "281": [
+     1702,
+     2198
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "306",
+   "query": "What is written in top of the document ?",
+   "gold_page_ids": [
+    "327"
+   ],
+   "page_pixels": {
+    "327": [
+     1786,
+     2284
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "323",
+   "query": "What is given in the footer?",
+   "gold_page_ids": [
+    "347"
+   ],
+   "page_pixels": {
+    "347": [
+     1765,
+     2262
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "342",
+   "query": "What is the date of receipt stamped?",
+   "gold_page_ids": [
+    "372"
+   ],
+   "page_pixels": {
+    "372": [
+     1799,
+     1304
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "366",
+   "query": "What is the analysis about?",
+   "gold_page_ids": [
+    "397"
+   ],
+   "page_pixels": {
+    "397": [
+     1649,
+     2160
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "369",
+   "query": "What is the date of the letter enclosed?",
+   "gold_page_ids": [
+    "403"
+   ],
+   "page_pixels": {
+    "403": [
+     850,
+     1100
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "378",
+   "query": "What is written at the top right end of the page?",
+   "gold_page_ids": [
+    "412"
+   ],
+   "page_pixels": {
+    "412": [
+     1704,
+     2220
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "387",
+   "query": "What is the document about?",
+   "gold_page_ids": [
+    "426"
+   ],
+   "page_pixels": {
+    "426": [
+     1700,
+     2280
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "405",
+   "query": "Who is the note from?",
+   "gold_page_ids": [
+    "451",
+    "452"
+   ],
+   "page_pixels": {
+    "451": [
+     1278,
+     1476
+    ],
+    "452": [
+     1286,
+     1926
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "415",
+   "query": "What is the folio number of the bill?",
+   "gold_page_ids": [
+    "462"
+   ],
+   "page_pixels": {
+    "462": [
+     1773,
+     2266
+    ]
+   }
+  },
+  {
+   "dataset": "docvqa",
+   "dataset_revision": "b4f7c5806d1f300e239aa21f4bac118768db4d5e",
+   "query_id": "425",
+   "query": "What is the last line on the page?",
+   "gold_page_ids": [
+    "472"
+   ],
+   "page_pixels": {
+    "472": [
+     1291,
+     1906
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "25",
+   "query": "What does the figure suggest is the relationship between the scene graph mapping (HGM) and the encoders (G^x_Enc and G^y_Enc)?",
+   "gold_page_ids": [
+    "25"
+   ],
+   "page_pixels": {
+    "25": [
+     2016,
+     657
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "44",
+   "query": "What can be inferred about the variable \\( \\phi \\) as \\( t\\omega_r \\) increases beyond the range shown in the graph?",
+   "gold_page_ids": [
+    "44"
+   ],
+   "page_pixels": {
+    "44": [
+     2016,
+     1182
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "46",
+   "query": "Based on the data presented in panel d), what is the trend of channel width as the applied magnetic field increases?",
+   "gold_page_ids": [
+    "46"
+   ],
+   "page_pixels": {
+    "46": [
+     805,
+     842
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "52",
+   "query": "Based on the vector fields shown in the bottom portion of the figure, what characteristic changes from panel A to panel D?",
+   "gold_page_ids": [
+    "52"
+   ],
+   "page_pixels": {
+    "52": [
+     2016,
+     1674
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "71",
+   "query": "According to the figure, what distinguishes the Unfolded RED (U-RED) depicted in part (b) from the SGD-Net in part (a)?",
+   "gold_page_ids": [
+    "71"
+   ],
+   "page_pixels": {
+    "71": [
+     2016,
+     507
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "138",
+   "query": "What trend is depicted by the solid lines in the top graph?",
+   "gold_page_ids": [
+    "138"
+   ],
+   "page_pixels": {
+    "138": [
+     1845,
+     2016
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "164",
+   "query": "Based on the trend of the F1-measure for the test set (validation not allowed), what can be inferred about the model's performance as more training data is used?",
+   "gold_page_ids": [
+    "164"
+   ],
+   "page_pixels": {
+    "164": [
+     2016,
+     1362
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "191",
+   "query": "What do the dashed lines in figure (b) most likely represent?",
+   "gold_page_ids": [
+    "191"
+   ],
+   "page_pixels": {
+    "191": [
+     2016,
+     752
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "195",
+   "query": "What does panel (a) of the figure primarily illustrate?",
+   "gold_page_ids": [
+    "195"
+   ],
+   "page_pixels": {
+    "195": [
+     2016,
+     652
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "211",
+   "query": "In part (a) of the figure, what does the black dashed line represent when compared to the red square wave?",
+   "gold_page_ids": [
+    "211"
+   ],
+   "page_pixels": {
+    "211": [
+     1734,
+     1364
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "247",
+   "query": "What common feature is observed in the contour plots for sources GSS30-IRS1, GSS30-IRS3, and GSS30-IRS2?",
+   "gold_page_ids": [
+    "247"
+   ],
+   "page_pixels": {
+    "247": [
+     1585,
+     2016
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "248",
+   "query": "What does the shaded region in the figure predominantly correspond to?",
+   "gold_page_ids": [
+    "248"
+   ],
+   "page_pixels": {
+    "248": [
+     1847,
+     1753
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "252",
+   "query": "What trend is observed in the energy \\( E \\) of the system as the coupling constant \\( g_{BI} \\) increases?",
+   "gold_page_ids": [
+    "252"
+   ],
+   "page_pixels": {
+    "252": [
+     2016,
+     1359
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "286",
+   "query": "Based on figure (b), what happens to the scattering length 'a' as the collision energy 'E_coll' increases for rubidium (Rb) at 600 nK?",
+   "gold_page_ids": [
+    "286"
+   ],
+   "page_pixels": {
+    "286": [
+     1956,
+     1165
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "301",
+   "query": "Assuming the segments are processes being executed, and blue and green represent two different states, which node is in a unique state at segment 0?",
+   "gold_page_ids": [
+    "301"
+   ],
+   "page_pixels": {
+    "301": [
+     1359,
+     2016
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "310",
+   "query": "What is indicated by the intersection of all line plots at \\( t/(t_f = 62.82) = 1 \\) in the figure?",
+   "gold_page_ids": [
+    "310"
+   ],
+   "page_pixels": {
+    "310": [
+     2016,
+     1620
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "335",
+   "query": "Considering the solid grey lines and their intersections with the black points, what could these black points signify?",
+   "gold_page_ids": [
+    "335"
+   ],
+   "page_pixels": {
+    "335": [
+     2016,
+     2016
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "366",
+   "query": "What is the role of 'Semantic Distribution Uncertainty Reward' in the process depicted in the figure?",
+   "gold_page_ids": [
+    "366"
+   ],
+   "page_pixels": {
+    "366": [
+     2016,
+     741
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "372",
+   "query": "Based on graphs (e) and (f), what is the correct statement regarding the average \\( <x^{2}> \\) as a function of \\( \\Gamma \\) and \\( \\sigma \\)?",
+   "gold_page_ids": [
+    "372"
+   ],
+   "page_pixels": {
+    "372": [
+     2016,
+     992
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "385",
+   "query": "What can be inferred about the final output in comparison to the initial text?",
+   "gold_page_ids": [
+    "385"
+   ],
+   "page_pixels": {
+    "385": [
+     2016,
+     1132
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "398",
+   "query": "What does the inset graph within the main graph indicate about the relationship between '\\(\\Delta\\)M/\\(\\Delta\\)A' and '\\(\\alpha\\) (%)'?",
+   "gold_page_ids": [
+    "398"
+   ],
+   "page_pixels": {
+    "398": [
+     796,
+     899
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "403",
+   "query": "What is the relationship between insomnia and the molecular pathways as illustrated in the figure?",
+   "gold_page_ids": [
+    "403"
+   ],
+   "page_pixels": {
+    "403": [
+     2016,
+     1771
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "430",
+   "query": "What is indicated by the dashed lines in the phase (\u03c6n(r)) panels of the figure?",
+   "gold_page_ids": [
+    "430"
+   ],
+   "page_pixels": {
+    "430": [
+     2016,
+     1098
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "475",
+   "query": "In the \"Ground truth\" section of the figure, which object is identified as an unknown entity?",
+   "gold_page_ids": [
+    "475"
+   ],
+   "page_pixels": {
+    "475": [
+     2016,
+     964
+    ]
+   }
+  },
+  {
+   "dataset": "arxivqa",
+   "dataset_revision": "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49",
+   "query_id": "480",
+   "query": "Compared to figure (a), what is the most notable difference in the pattern shown in figure (c)?",
+   "gold_page_ids": [
+    "480"
+   ],
+   "page_pixels": {
+    "480": [
+     1801,
+     2016
+    ]
+   }
+  }
+ ]
+}
