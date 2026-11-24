@@ -1,0 +1,75 @@
+name: Score and publish results
+# Runs by itself when the encoding workflow succeeds: scores all five systems on one runner,
+# builds the report and commits it to results/.
+on:
+  workflow_run:
+    workflows: ["ViDoRe benchmark (CPU shards)"]
+    types: [completed]
+permissions:
+  contents: write
+  actions: read
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+jobs:
+  finalize:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: >
+          python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu
+          -c requirements/benchmark-cpu.txt '.[model,beir,report]'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: run
+          merge-multiple: true
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: ColPali full, 2x and 4x
+        run: |
+          export OMP_NUM_THREADS=$(nproc) MKL_NUM_THREADS=$(nproc) OPENBLAS_NUM_THREADS=1
+          nproc; free -g; grep -m1 'model name' /proc/cpuinfo
+          rm -f run/run.lock
+          python -u -m evidencelens.resumable --out run --score-only
+      - name: BM25 and BGE-M3 on released OCR chunks
+        run: |
+          export OMP_NUM_THREADS=$(nproc) MKL_NUM_THREADS=$(nproc) OPENBLAS_NUM_THREADS=1
+          for split in docvqa arxivqa; do
+            python -u -m evidencelens.baselines $split --out run/baselines-$split.json --work run/baseline-indexes
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: |
+            run/full-results.json
+            run/baselines-docvqa.json
+            run/baselines-arxivqa.json
+            run/shards/
+          retention-days: 30
+      - name: Report
+        run: |
+          mkdir -p results
+          cp run/full-results.json run/baselines-docvqa.json run/baselines-arxivqa.json results/
+          cp -r run/shards results/shards
+          python -m evidencelens.report --colpali run/full-results.json \
+            --baselines run/baselines-docvqa.json run/baselines-arxivqa.json \
+            --labels audit/evidence-labels-blind.csv --out results
+      - name: Commit results
+        if: always()
+        run: |
+          [ -d results ] || exit 0
+          echo "encoding run ${{ github.event.workflow_run.id }}, scoring run ${{ github.run_id }}, code ${{ github.sha }}" > results/PROVENANCE.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results
+          git commit -m "Measured ViDoRe results (encoding run ${{ github.event.workflow_run.id }})" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>"
+          git pull --rebase origin main && git push origin HEAD:main
